@@ -1,0 +1,49 @@
+{% extends 'starter-page.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Events</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'home_view' %}">Home</a></li>
+            <li class="current">Events</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section">
+
+      <div class="container">
+
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+         
+
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+          
+          {% for event in events %}
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <img src="{{event.image}}" class="img-fluid" alt="">
+              <div class="portfolio-info">
+                <h4>Event</h4>
+                <p>{{event}}</p>
+                <a href="{{event.image}}" title="Event" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                <a href="{% url 'eventdetailsView' event.id %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+              </div>
+            </div><!-- End Portfolio Item -->
+          {% endfor %}
+
+
+          </div><!-- End Portfolio Container -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Section -->
+    
+{% endblock %}

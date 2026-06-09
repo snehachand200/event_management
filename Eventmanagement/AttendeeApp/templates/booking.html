@@ -1,0 +1,125 @@
+{% extends 'starter-page.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Page Title -->
+<div class="page-title light-background">
+  <div class="container d-lg-flex justify-content-between align-items-center">
+    <h1 class="mb-2 mb-lg-0">Booking</h1>
+    <nav class="breadcrumbs">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li class="current">Booking</li>
+      </ol>
+    </nav>
+  </div>
+</div><!-- End Page Title -->
+
+{{request.user}}
+{% if messages %}
+{% for i in messages %}
+
+{% if i.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+  <strong>{{i}}</strong>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+{% if i.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong>{{i}}</strong>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+{% endfor %}
+{% endif %}
+
+<div class="container">
+  <div class="row">
+
+    <div class="col-lg-12">
+
+      <!-- Blog Posts Section -->
+      <section id="blog-posts" class="blog-posts section">
+
+        <div class="container">
+
+          <div class="row gy-4">
+
+            <div class="col-lg-12">
+              <article>
+
+                <div class="col-lg-12">
+
+                  <!-- Event Info -->
+                  <div class="row">
+
+                    <!-- LEFT SIDE (Event + Form) -->
+                    <div class="row">
+
+                      <!-- LEFT SIDE (FORM) -->
+                      <div class="col-lg-8">
+                        <div class="card shadow-sm p-4">
+                          <h3 class="mb-4">{{ eventdetail.name }}</h3>
+
+                          <form method="post">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                              <label class="form-label">Your Name</label>
+                              {{ form.customer_name }}
+                            </div>
+
+                            <div class="mb-3">
+                              <label class="form-label">Phone Number</label>
+                              {{ form.customer_phone }}
+                            </div>
+
+                            <div class="mb-3">
+                              <label class="form-label">Address</label>
+                              {{ form.address }}
+                            </div>
+
+                            <div class="mb-3">
+                              <label class="form-label">Booking Date & Time</label>
+                              {{ form.booking_date }}
+                            </div>
+
+                           
+                              <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                  Book Now
+                                </button>
+                              </div>
+                            
+
+                          </form>
+                        </div>
+                      </div>
+
+                      <!-- RIGHT SIDE (EVENT DETAILS) -->
+                      <div class="col-lg-4">
+                        <div class="card shadow-sm">
+
+                          <!-- Event Image -->
+                          <img src="{{ eventdetail.image.url }}" class="card-img-top" alt="Event Image">
+
+                          <!-- <div class="card-body">
+        <h4 class="card-title">{{ eventdetail.name }}</h4>
+
+        <p class="text-muted mb-2">
+          <i class="bi bi-geo-alt"></i> {{ eventdetail.location }}
+        </p>
+
+        <h5 class="text-success">₹ {{ eventdetail.price }}</h5>
+
+        <p class="mt-3">{{ eventdetail.description }}</p>
+      </div> -->
+
+                        </div>
+                      </div>
+
+                    </div>
+
+                    {% endblock %}

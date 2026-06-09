@@ -1,0 +1,98 @@
+{% extends 'starter-page.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Page Title -->
+<div class="page-title light-background">
+  <div class="container d-lg-flex justify-content-between align-items-center">
+    <h1 class="mb-2 mb-lg-0">Booking Details</h1>
+    <nav class="breadcrumbs">
+      <ol>
+        <li><a href="{% url 'home_view' %}">Home</a></li>
+        <li class="current">Booking Details</li>
+      </ol>
+    </nav>
+  </div>
+</div><!-- End Page Title -->
+
+
+
+<div class="container">
+  <div class="row">
+
+    <div class="col-lg-12">
+
+      <!-- Blog Posts Section -->
+      <section id="blog-posts" class="blog-posts section">
+
+        <div class="container">
+
+          <div class="row gy-4">
+
+            <div class="col-lg-12">
+              <article>
+
+                <div class="col-lg-12">
+
+                  <!-- Event Info -->
+
+                  <div class="row">
+
+                    <div class="row">
+
+
+                      <div class="col-lg-12">
+
+
+                        <div class="col-lg-12">
+                          <div class="row gy-6 ">
+
+                            {% for b in bookings %}
+                            <div class="col-lg-6 pt-2">
+
+                              <div class="card shadow p-3">
+
+                                <!-- Event Image -->
+                                <img src="{{ b.name.image.url }}" class="img-fluid mb-3"
+                                  style="height:200px; object-fit:cover;">
+
+                                <!-- Event Info -->
+                                <h4>{{ b.name.name }}</h4>
+                                <p><strong>Location:</strong> {{ b.name.location }}</p>
+                                <p><strong>Price:</strong> ₹{{ b.name.price }}</p>
+                                <p><strong>Organizer:</strong> ₹{{ b.name.organizer }}</p>
+
+                                <hr>                            
+                                <p><strong>Name:</strong> {{ b.customer_name }}</p>
+
+                                <!-- Booking Info -->
+                                <p><strong>Booking Date:</strong> {{ b.booking_date }}</p>
+                                <p><strong>Booked On:</strong> {{ b.booked_on }}</p>
+
+                                <!-- Cancel Button -->
+                                <a href="{% url 'booking_delete_view' b.id  %}" class="btn btn-danger btn-sm"
+                                  onclick="return confirm('Cancel this booking?')">
+                                  Cancel Booking
+                                </a>
+
+                              </div>
+
+                            </div>
+                            {% empty %}
+                            <div class="col-lg-12">
+                              <p>No bookings found.</p>
+                            </div>
+                            {% endfor %}
+
+                          </div>
+                        </div>
+
+
+
+                      </div>
+                    </div>
+
+                  </div>
+
+                  {% endblock %}
